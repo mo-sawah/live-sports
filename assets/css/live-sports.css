@@ -1,0 +1,759 @@
+/**
+ * Live Sports Plugin Styles
+ * Author: Mohamed Sawah
+ * URL: https://sawahsolutions.com
+ */
+
+/* ========================================
+   GENERAL STYLES
+======================================== */
+.live-sports-widget {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.live-sports-error,
+.live-sports-no-matches,
+.live-sports-no-data {
+  padding: 20px;
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+
+.live-sports-error p,
+.live-sports-no-matches p,
+.live-sports-no-data p {
+  margin: 0;
+  color: #856404;
+}
+
+.live-sports-error .dashicons {
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+.live-sports-info-message {
+  padding: 20px;
+  background: #e7f3ff;
+  border-left: 4px solid #2196f3;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+
+.live-sports-info-message p {
+  margin: 5px 0;
+  color: #0d47a1;
+}
+
+/* ========================================
+   LIVE SCORES WIDGET
+======================================== */
+.live-sports-scores-container {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.live-sports-matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.live-sports-match-item {
+  padding: 15px;
+  border-bottom: 1px solid #e8e8e8;
+  transition: background-color 0.3s ease;
+}
+
+.live-sports-match-item:last-child {
+  border-bottom: none;
+}
+
+.live-sports-match-item:hover {
+  background-color: #f9f9f9;
+}
+
+.live-sports-match-item.match-live {
+  background-color: #f0f9ff;
+  border-left: 3px solid #0ea5e9;
+}
+
+.live-sports-match-item.match-finished {
+  opacity: 0.75;
+}
+
+.match-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.match-league {
+  color: #666;
+  font-weight: 500;
+}
+
+.match-time {
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.live-indicator {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #dc2626;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.match-teams {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 15px;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.team.home-team {
+  justify-content: flex-start;
+}
+
+.team.away-team {
+  justify-content: flex-end;
+  flex-direction: row-reverse;
+}
+
+.team-badge {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.team-name {
+  font-weight: 500;
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.match-score {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  min-width: 60px;
+  justify-content: center;
+}
+
+.score-separator {
+  color: #999;
+}
+
+.live-sports-refresh-info {
+  padding: 10px 15px;
+  text-align: center;
+  background: #f5f5f5;
+  border-top: 1px solid #e8e8e8;
+}
+
+.live-sports-refresh-info small {
+  color: #666;
+  font-size: 11px;
+}
+
+/* ========================================
+   STANDINGS TABLE WIDGET
+======================================== */
+.live-sports-standings-container {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.live-sports-standings-table-wrapper {
+  overflow-x: auto;
+}
+
+.live-sports-standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.live-sports-standings-table thead {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.live-sports-standings-table th {
+  padding: 12px 8px;
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.live-sports-standings-table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.live-sports-standings-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.live-sports-standings-table tbody tr.position-champions {
+  border-left: 3px solid #0ea5e9;
+}
+
+.live-sports-standings-table tbody tr.position-relegation {
+  border-left: 3px solid #dc2626;
+}
+
+.pos-col {
+  width: 40px;
+  text-align: center !important;
+}
+
+.position-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  font-weight: 600;
+  color: #666;
+}
+
+.position-champions .position-badge {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.position-relegation .position-badge {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.team-col {
+  min-width: 150px;
+}
+
+.team-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-badge-small {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.stats-col {
+  width: 35px;
+  text-align: center !important;
+  color: #666;
+}
+
+.stats-col.positive {
+  color: #059669;
+  font-weight: 600;
+}
+
+.stats-col.negative {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.pts-col {
+  width: 50px;
+  text-align: center !important;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.form-col {
+  width: 80px;
+  text-align: center !important;
+}
+
+.form-indicators {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+}
+
+.form-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+}
+
+.form-dot.form-win {
+  background-color: #10b981;
+}
+
+.form-dot.form-draw {
+  background-color: #f59e0b;
+}
+
+.form-dot.form-loss {
+  background-color: #ef4444;
+}
+
+.standings-legend {
+  padding: 12px 15px;
+  background: #f8f9fa;
+  border-top: 1px solid #e8e8e8;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #666;
+}
+
+.legend-badge {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.legend-badge.position-champions {
+  background-color: #0ea5e9;
+}
+
+.legend-badge.position-relegation {
+  background-color: #dc2626;
+}
+
+/* ========================================
+   FIXTURES WIDGET
+======================================== */
+.live-sports-fixtures-container {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.fixture-date-header {
+  background: #f8f9fa;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #495057;
+  border-bottom: 2px solid #e8e8e8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.live-sports-fixture-item {
+  padding: 15px;
+  border-bottom: 1px solid #e8e8e8;
+  transition: background-color 0.3s ease;
+}
+
+.live-sports-fixture-item:last-child {
+  border-bottom: none;
+}
+
+.live-sports-fixture-item:hover {
+  background-color: #f9f9f9;
+}
+
+.fixture-date {
+  font-size: 11px;
+  color: #666;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.fixture-teams {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.fixture-time {
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+  text-align: center;
+  background: #f5f5f5;
+  padding: 5px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.match-vs {
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  background: #f5f5f5;
+  border-radius: 4px;
+}
+
+.fixture-venue {
+  font-size: 11px;
+  color: #999;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fixture-venue .dashicons {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.fixture-competition {
+  font-size: 11px;
+  color: #667eea;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+/* ========================================
+   TEAM PROFILE WIDGET
+======================================== */
+.live-sports-team-profile {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.team-profile-header {
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.team-profile-badge {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin: 0 auto 15px;
+  background: white;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.team-profile-name {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 5px 0;
+}
+
+.team-profile-stadium {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.team-profile-info {
+  padding: 20px;
+}
+
+.team-info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.team-profile-description {
+  padding: 20px;
+  background: #f9f9f9;
+  border-top: 1px solid #e8e8e8;
+}
+
+.team-profile-description h4 {
+  margin: 0 0 10px 0;
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.team-profile-description p {
+  margin: 0;
+  color: #666;
+  line-height: 1.6;
+}
+
+.team-profile-social {
+  padding: 15px 20px;
+  background: #f5f5f5;
+  border-top: 1px solid #e8e8e8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.team-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #667eea;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.team-social-link:hover {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.team-social-link .dashicons {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+/* ========================================
+   TOP SCORERS WIDGET
+======================================== */
+.live-sports-scorers-container {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.scorer-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border-bottom: 1px solid #e8e8e8;
+  transition: background-color 0.3s ease;
+}
+
+.scorer-item:last-child {
+  border-bottom: none;
+}
+
+.scorer-item:hover {
+  background-color: #f9f9f9;
+}
+
+.scorer-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  font-weight: 700;
+  color: #666;
+  font-size: 14px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.scorer-item:nth-child(1) .scorer-rank {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #856404;
+}
+
+.scorer-item:nth-child(2) .scorer-rank {
+  background: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%);
+  color: #666;
+}
+
+.scorer-item:nth-child(3) .scorer-rank {
+  background: linear-gradient(135deg, #cd7f32 0%, #d4a15e 100%);
+  color: #fff;
+}
+
+.scorer-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.scorer-name {
+  font-weight: 600;
+  color: #1a1a1a;
+  font-size: 14px;
+}
+
+.scorer-team {
+  font-size: 12px;
+  color: #666;
+}
+
+.scorer-goals {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.scorer-goals-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.6;
+}
+
+.scorers-footer {
+  padding: 10px 15px;
+  background: #f8f9fa;
+  border-top: 1px solid #e8e8e8;
+  text-align: center;
+}
+
+.scorers-footer small {
+  color: #666;
+  font-size: 11px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 768px) {
+  .team-name {
+    font-size: 12px;
+  }
+
+  .match-score {
+    font-size: 18px;
+  }
+
+  .team-badge {
+    width: 24px;
+    height: 24px;
+  }
+
+  .live-sports-standings-table {
+    font-size: 11px;
+  }
+
+  .live-sports-standings-table th,
+  .live-sports-standings-table td {
+    padding: 8px 4px;
+  }
+
+  .form-indicators {
+    gap: 2px;
+  }
+
+  .form-dot {
+    width: 14px;
+    height: 14px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .standings-legend {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .match-teams {
+    gap: 10px;
+  }
+
+  .team-name {
+    font-size: 11px;
+  }
+}
+
+/* ========================================
+   LOADING STATES
+======================================== */
+.live-sports-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.live-sports-spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #667eea;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

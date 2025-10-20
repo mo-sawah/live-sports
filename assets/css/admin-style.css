@@ -1,0 +1,461 @@
+/**
+ * Live Sports Admin Styles
+ * Author: Mohamed Sawah
+ * URL: https://sawahsolutions.com
+ */
+
+/* ========================================
+   ADMIN PAGE LAYOUT
+======================================== */
+.live-sports-admin-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px;
+  border-radius: 8px;
+  margin: 20px 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.live-sports-admin-header h1 {
+  color: white;
+  margin: 0 0 10px 0;
+}
+
+.live-sports-admin-header p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 16px;
+}
+
+.live-sports-admin-content {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.live-sports-main-settings {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.live-sports-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ========================================
+   INFO BOXES
+======================================== */
+.live-sports-info-box {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #667eea;
+}
+
+.live-sports-info-box h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #1a1a1a;
+  font-size: 16px;
+  border-bottom: 1px solid #e8e8e8;
+  padding-bottom: 10px;
+}
+
+.live-sports-info-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.live-sports-info-box li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.live-sports-info-box code {
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  color: #d63384;
+  display: inline-block;
+  margin: 5px 0;
+}
+
+.live-sports-info-box p {
+  margin: 10px 0;
+}
+
+.live-sports-info-box .button {
+  margin-top: 15px;
+}
+
+/* ========================================
+   FORM ELEMENTS
+======================================== */
+.live-sports-main-settings .form-table {
+  margin-top: 0;
+}
+
+.live-sports-main-settings .form-table th {
+  padding: 20px 0 20px 0;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.live-sports-main-settings .form-table td {
+  padding: 20px 0;
+}
+
+.live-sports-main-settings input[type="text"],
+.live-sports-main-settings input[type="number"],
+.live-sports-main-settings select {
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  transition: border-color 0.3s ease;
+}
+
+.live-sports-main-settings input[type="text"]:focus,
+.live-sports-main-settings input[type="number"]:focus,
+.live-sports-main-settings select:focus {
+  border-color: #667eea;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.live-sports-main-settings .description {
+  color: #666;
+  font-style: italic;
+  margin-top: 8px;
+}
+
+.live-sports-main-settings .description a {
+  color: #667eea;
+  text-decoration: none;
+}
+
+.live-sports-main-settings .description a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   SUBMIT BUTTON
+======================================== */
+.live-sports-main-settings .submit {
+  padding-top: 20px;
+  border-top: 1px solid #e8e8e8;
+  margin-top: 20px;
+}
+
+.live-sports-main-settings .button-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  padding: 10px 30px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.live-sports-main-settings .button-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.live-sports-main-settings .button-primary:active {
+  transform: translateY(0);
+}
+
+/* ========================================
+   SETTINGS SAVED MESSAGE
+======================================== */
+.live-sports-admin-content .updated,
+.live-sports-admin-content .notice-success {
+  background: #d4edda;
+  border-left: 4px solid #28a745;
+  padding: 15px;
+  margin: 20px 0;
+  border-radius: 4px;
+}
+
+.live-sports-admin-content .updated p,
+.live-sports-admin-content .notice-success p {
+  margin: 0;
+  color: #155724;
+  font-weight: 600;
+}
+
+/* ========================================
+   LEAGUE IDs LIST
+======================================== */
+.live-sports-info-box ul li strong {
+  display: inline-block;
+  min-width: 60px;
+  color: #667eea;
+  font-family: "Courier New", monospace;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 1280px) {
+  .live-sports-admin-content {
+    grid-template-columns: 1fr 300px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .live-sports-admin-content {
+    grid-template-columns: 1fr;
+  }
+
+  .live-sports-sidebar {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .live-sports-admin-header {
+    padding: 20px;
+  }
+
+  .live-sports-main-settings {
+    padding: 20px;
+  }
+
+  .live-sports-info-box {
+    padding: 15px;
+  }
+}
+
+/* ========================================
+   WIDGET ADMIN STYLES
+======================================== */
+.widget .widget-content .live-sports-widget-form {
+  padding: 10px 0;
+}
+
+.widget .widget-content .live-sports-widget-form p {
+  margin: 15px 0;
+}
+
+.widget .widget-content .live-sports-widget-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.widget .widget-content .live-sports-widget-form input[type="text"],
+.widget .widget-content .live-sports-widget-form input[type="number"],
+.widget .widget-content .live-sports-widget-form select {
+  width: 100%;
+  padding: 6px 10px;
+}
+
+.widget .widget-content .live-sports-widget-form .description {
+  font-size: 12px;
+  color: #666;
+  font-style: italic;
+  margin-top: 5px;
+  background: #f9f9f9;
+  padding: 8px;
+  border-left: 3px solid #ffc107;
+  border-radius: 3px;
+}
+
+/* ========================================
+   HELP TEXT
+======================================== */
+.live-sports-help-text {
+  background: #e7f3ff;
+  border-left: 4px solid #2196f3;
+  padding: 15px;
+  margin: 20px 0;
+  border-radius: 4px;
+}
+
+.live-sports-help-text p {
+  margin: 0;
+  color: #0d47a1;
+}
+
+.live-sports-help-text strong {
+  color: #0d47a1;
+}
+
+/* ========================================
+   PREMIUM NOTICE
+======================================== */
+.live-sports-premium-notice {
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 4px;
+}
+
+.live-sports-premium-notice p {
+  margin: 0;
+  color: #856404;
+}
+
+.live-sports-premium-notice strong {
+  color: #856404;
+}
+
+.live-sports-premium-notice a {
+  color: #667eea;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.live-sports-premium-notice a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   LINKS & BUTTONS IN INFO BOXES
+======================================== */
+.live-sports-info-box a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.live-sports-info-box a:hover {
+  text-decoration: underline;
+}
+
+.live-sports-info-box .button-secondary {
+  background: white;
+  border: 2px solid #667eea;
+  color: #667eea;
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.live-sports-info-box .button-secondary:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* ========================================
+   SETTINGS SECTIONS
+======================================== */
+.live-sports-main-settings h2 {
+  color: #1a1a1a;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 30px 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #667eea;
+}
+
+.live-sports-main-settings h2:first-child {
+  margin-top: 0;
+}
+
+/* ========================================
+   LOADING STATES
+======================================== */
+.live-sports-loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+}
+
+.live-sports-spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   DASHBOARD ICONS
+======================================== */
+.live-sports-info-box .dashicons {
+  color: #667eea;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+/* ========================================
+   TAGS & BADGES
+======================================== */
+.live-sports-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  background: #667eea;
+  color: white;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.live-sports-badge.premium {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.live-sports-badge.free {
+  background: #6c757d;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+.live-sports-admin-footer {
+  margin-top: 40px;
+  padding: 20px 30px;
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.live-sports-admin-footer p {
+  margin: 5px 0;
+  color: #666;
+}
+
+.live-sports-admin-footer a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.live-sports-admin-footer a:hover {
+  text-decoration: underline;
+}
